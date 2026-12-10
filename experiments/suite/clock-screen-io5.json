@@ -1,0 +1,54 @@
+{
+  "//": "Protocol v2 clock screen: I/O delay 5%; 30 periods in 5% steps from 1.10 to 0.25 x the previous reference; one seed; through post-route STA. Reference rule: fastest period with setup slack >= 10% of the period, holding at every slower period (calibrate_clock.py --fraction 1 --min-setup-margin 0.10).",
+  "phase": "pilot",
+  "designs": [
+    "aes",
+    "sha256",
+    "chacha",
+    "prince"
+  ],
+  "pdks": [
+    "sky130A",
+    "gf180mcuD",
+    "ihp-sg13g2"
+  ],
+  "repeat": 1,
+  "threads": 1,
+  "configs": [
+    "io5clk__f11000",
+    "io5clk__f10450",
+    "io5clk__f09928",
+    "io5clk__f09431",
+    "io5clk__f08960",
+    "io5clk__f08512",
+    "io5clk__f08086",
+    "io5clk__f07682",
+    "io5clk__f07298",
+    "io5clk__f06933",
+    "io5clk__f06586",
+    "io5clk__f06257",
+    "io5clk__f05944",
+    "io5clk__f05647",
+    "io5clk__f05364",
+    "io5clk__f05096",
+    "io5clk__f04841",
+    "io5clk__f04599",
+    "io5clk__f04369",
+    "io5clk__f04151",
+    "io5clk__f03943",
+    "io5clk__f03746",
+    "io5clk__f03559",
+    "io5clk__f03381",
+    "io5clk__f03212",
+    "io5clk__f03051",
+    "io5clk__f02899",
+    "io5clk__f02754",
+    "io5clk__f02616",
+    "io5clk__f02485"
+  ],
+  "seeds": [
+    101
+  ],
+  "stop_after": "OpenROAD.STAPostPNR",
+  "order_seed": 2026121001
+}

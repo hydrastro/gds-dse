@@ -18,7 +18,7 @@
     "threads": 1,
     "//parallel_jobs": "Flows run at once. 1 = sequential (comparable runtimes). >1 multiplies throughput; keep parallel_jobs x threads <= physical cores and record it in the protocol.",
     "parallel_jobs": 64,
-    "timeout_s": 43200,
+    "timeout_s": 28800,
     "kill_grace_s": 10,
     "pdk_cache_dir": "pdks",
     "default_order_seed": 20261015,
@@ -239,6 +239,13 @@
       "corner_set": "hold"
     },
     {
+      "column": "setup_r2r_ws_ns",
+      "key": "timing__setup_r2r__ws",
+      "source": "post_route_sta",
+      "corners": "min",
+      "corner_set": "setup"
+    },
+    {
       "column": "setup_tns_ns",
       "key": "timing__setup__tns",
       "source": "post_route_sta",
@@ -383,7 +390,7 @@
       "power_total_w"
     ]
   },
-  "//analysis": "Read by scripts/analyze.py. direction: which way is better. effect: 'relative' (% of baseline median) or 'absolute' (units). population: 'layout_valid' (complete clean layout, timing may fail; the default), 'passing' (study_checks_pass) or 'attempted' (any run with a value). exclude_failure_kinds: runs dropped from every statistic (listed in failures.csv).",
+  "//analysis": "Read by scripts/analyze.py. direction: which way is better. effect: 'relative' (% of baseline median) or 'absolute' (units). population: 'layout_valid' (complete clean layout, timing may fail; the default), 'passing' (study_checks_pass) or 'attempted' (any run with a value). exclude_failure_kinds: runs dropped from every statistic (listed in failures.csv). Protocol v2: wall time replaced by CPU time (wall time is not reliable on a shared server); power reported as total and as internal/switching/leakage (vectorless estimate with default activity); reg-to-reg setup slack reported next to the overall worst slack.",
   "analysis": {
     "baseline_config": "C0",
     "exclude_failure_kinds": [
@@ -404,7 +411,8 @@
     ],
     "single_run_trials": 2000,
     "derived": {
-      "setup_slack_frac": "setup_ws_ns / clock_period_ns"
+      "setup_slack_frac": "setup_ws_ns / clock_period_ns",
+      "setup_r2r_slack_frac": "setup_r2r_ws_ns / clock_period_ns"
     },
     "metrics": [
       {
@@ -438,7 +446,41 @@
         "population": "layout_valid"
       },
       {
-        "column": "wall_time_s",
+        "column": "setup_r2r_ws_ns",
+        "direction": "max",
+        "effect": "absolute",
+        "population": "layout_valid"
+      },
+      {
+        "column": "power_total_w",
+        "direction": "min",
+        "effect": "relative",
+        "note": "vectorless estimate (OpenSTA, default switching activity); not workload power",
+        "population": "layout_valid"
+      },
+      {
+        "column": "power_internal_w",
+        "direction": "min",
+        "effect": "relative",
+        "note": "vectorless estimate (OpenSTA, default switching activity); not workload power",
+        "population": "layout_valid"
+      },
+      {
+        "column": "power_switching_w",
+        "direction": "min",
+        "effect": "relative",
+        "note": "vectorless estimate (OpenSTA, default switching activity); not workload power",
+        "population": "layout_valid"
+      },
+      {
+        "column": "power_leakage_w",
+        "direction": "min",
+        "effect": "relative",
+        "note": "vectorless estimate (OpenSTA, default switching activity); not workload power",
+        "population": "layout_valid"
+      },
+      {
+        "column": "cpu_time_s",
         "direction": "min",
         "effect": "relative",
         "population": "layout_valid"

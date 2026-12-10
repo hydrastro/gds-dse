@@ -1,0 +1,9 @@
+{
+  "//": "Noise stage: minimal input perturbation of C0 (clock x1.0, core utilisation 40.5%).",
+  "FP_SIZING": "relative",
+  "DIE_AREA": null,
+  "CORE_AREA": null,
+  "FP_CORE_UTIL": 40.5,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "SYNTH_STRATEGY": "AREA 0"
+}

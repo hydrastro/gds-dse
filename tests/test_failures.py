@@ -261,6 +261,14 @@ class LogPrecedenceAndRetryTests(unittest.TestCase):
             self.assertEqual(json.loads((jobs / "env/retried/1/reason.json").read_text())["failure_kind"], "infra")
             self.assertTrue((jobs / "crash/attempt.json").exists())      # tool crash untouched
             self.assertTrue((jobs / "ok/attempt.json").exists())
+            argv = ["retry_env_failures.py", "--label", "c", "--apply", "--tool-crashes"]
+            with mock.patch.object(study, "ROOT", root), mock.patch.object(retry_env_failures, "ROOT", root), \
+                    mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as out:
+                retry_env_failures.main()
+            self.assertIn("1 tool crashes, also set aside", out.getvalue())
+            self.assertTrue((jobs / "crash/retried/1/runs/run").is_dir())  # only when explicitly asked
+            self.assertEqual(json.loads((jobs / "crash/retried/1/reason.json").read_text())["failure_kind"], "tool")
+            self.assertTrue((jobs / "ok/attempt.json").exists())
 
 
 class StepCrashBacktraceTests(unittest.TestCase):

@@ -190,7 +190,11 @@ class StatisticalRegressionTests(unittest.TestCase):
     def test_defaults_do_not_infer_fmax_or_workload_power(self):
         cfg = project.load_settings(ROOT)['analysis']
         self.assertTrue({'fmax_est_mhz', 'area_delay_um2ns', 'achieved_period_ns'}.isdisjoint(cfg['derived']))
-        self.assertNotIn('power_total_w', {m['column'] for m in cfg['metrics']})
+        # Power is analysed (protocol v2), but only as a labelled vectorless estimate, never as workload power.
+        for m in cfg['metrics']:
+            if m['column'].startswith('power_'):
+                self.assertIn('vectorless', m.get('note', ''))
+        self.assertTrue({'power_internal_w', 'power_switching_w', 'power_leakage_w'} <= {m['column'] for m in cfg['metrics']})
 
 
 class PoolingProvenanceTests(unittest.TestCase):
